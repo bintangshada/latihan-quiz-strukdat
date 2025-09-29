@@ -137,7 +137,11 @@ void checkoutKamar(string kode){
 
 void cetakLaporan(){
     tempNode = headNode;
+    if(headNode == NULL){
+        cout << "Laporan masih kosong" << endl;
+    }
     while( tempNode != NULL){
+        cout << endl;
         cout << "ID : " << tempNode-> id << endl;
         cout << "Kode : " << tempNode->kode << endl;
         cout << "Nama : " << tempNode->nama << endl;
@@ -152,25 +156,25 @@ void hapusLaporan(string kode){
     bool found = false;
     while(tempNode != NULL){
         if(tempNode->kode == kode){
-            if(tempNode == headNode){
+            if(tempNode == headNode && tempNode == tailNode){
+                headNode = NULL;
+                tailNode = NULL;
+            }else if(tempNode == headNode){
                 headNode = tempNode->next;
                 tempNode->next->prev = NULL;
             }else if(tempNode == tailNode){
                 tailNode = tempNode->prev;
                 tempNode->prev->next = NULL;
-            }else if(tempNode == headNode && tempNode == tailNode){
-                headNode = NULL;
-                tailNode = NULL;
             }else {
                 tempNode->prev->next = tempNode->next;
                 tempNode->next->prev = tempNode->prev;
             }
             found = true;
-            del = tempNode;
+            ubahKamarKosong(tempNode->no_kamar);
+            delete tempNode;
         }
         tempNode = tempNode->next;
     }
-    delete del;
 
     if(!found){
         cout << "Kode tidak ditemukan" << endl;
@@ -183,6 +187,7 @@ int main(){
     isiKamar();
     do{
         string nama;
+        cout << endl;
         cout << "1. Input Pesanan Kamar" << endl;
         cout << "2. Check-out Kamar" << endl;
         cout << "3. Cetak Laporan" << endl;
@@ -192,6 +197,7 @@ int main(){
         cin >> menu;
         switch(menu){
             case 1:
+                displayKamar();
                 cout << "Masukkan nama pemesan : ";
                 cin.ignore();
                 getline(cin,nama);
